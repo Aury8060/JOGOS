@@ -14,84 +14,82 @@
         h2 { font-family: 'Orbitron', sans-serif; color: var(--neon-blue); text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(69, 243, 255, 0.5); margin-top: 0; }
         h3 { color: var(--neon-pink); font-family: 'Orbitron', sans-serif; }
 
-        /* Paineis e Botões */
         .container { width: 100%; max-width: 500px; max-height: 100vh; overflow-y: auto; background: var(--panel-bg); backdrop-filter: blur(10px); padding: 25px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(69, 243, 255, 0.1); animation: fadeIn 0.4s ease; scrollbar-width: none; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
         input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white; font-size: 16px; outline: none; transition: 0.3s; }
         input:focus { border-color: var(--neon-blue); box-shadow: 0 0 10px rgba(69, 243, 255, 0.3); }
-        button { width: 100%; padding: 15px; margin: 8px 0; background: transparent; color: white; border: 2px solid var(--neon-blue); border-radius: 8px; cursor: pointer; font-size: 18px; font-family: 'Orbitron', sans-serif; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        button { width: 100%; padding: 15px; margin: 5px 0; background: transparent; color: white; border: 2px solid var(--neon-blue); border-radius: 8px; cursor: pointer; font-size: 16px; font-family: 'Orbitron', sans-serif; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
         button:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 15px var(--neon-blue); }
         .btn-secundary { border-color: var(--neon-pink); color: var(--neon-pink); }
         .btn-secundary:hover { background: var(--neon-pink); color: #fff; box-shadow: 0 0 15px var(--neon-pink); }
         .btn-danger { border-color: #ff4d4d; color: #ff4d4d; }
         .btn-danger:hover { background: #ff4d4d; color: #fff; box-shadow: 0 0 15px #ff4d4d; }
-        .game-btn { background: rgba(69, 243, 255, 0.1); margin-top: 15px; }
+        
+        .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .game-btn { background: rgba(69, 243, 255, 0.1); font-size: 14px; padding: 12px 5px; }
 
-        /* Textos de Status */
         #msg { color: #ff4d4d; font-size: 16px; min-height: 20px; font-weight: bold; text-shadow: 0 0 5px red; }
         .status-txt { font-size: 1.2em; margin: 10px 0; font-weight: bold; font-family: 'Orbitron', sans-serif; color: #f1c40f; text-shadow: 0 0 10px #f1c40f; }
 
-        /* Chat Global */
-        #chat-container { background: rgba(0,0,0,0.6); border-radius: 10px; padding: 15px; margin-top: 20px; text-align: left; border: 1px solid rgba(255,255,255,0.1); }
+        /* Painel Online & Convites */
+        .panel-box { background: rgba(0,0,0,0.6); border-radius: 10px; padding: 15px; margin-top: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .online-list { display: flex; flex-wrap: wrap; gap: 5px; max-height: 80px; overflow-y: auto; justify-content: center; }
+        .user-tag { background: #1f2833; padding: 5px 10px; border-radius: 15px; font-size: 14px; cursor: pointer; border: 1px solid var(--neon-green); transition: 0.2s; }
+        .user-tag:hover { background: var(--neon-green); color: #000; }
+        #invite-popup { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--neon-pink); color: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 0 20px var(--neon-pink); display: none; z-index: 1000; }
+
+        /* Chat */
         #chat-messages { height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 5px; scrollbar-width: thin; scrollbar-color: var(--neon-blue) transparent; }
-        .chat-msg { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; font-size: 16px; }
+        .chat-msg { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; font-size: 16px; text-align: left;}
         .chat-msg span.autor { font-weight: bold; margin-right: 5px; font-family: 'Orbitron', sans-serif; }
         #chat-input-area { display: flex; gap: 10px; margin-top: 10px; }
         #chat-input { margin: 0; flex-grow: 1; }
         #btn-send-msg { margin: 0; width: auto; padding: 0 20px; border-radius: 8px; }
 
-        /* ================= PAINEL ADM ================= */
+        /* ADM */
         #admin-panel { display: none; background: #1e1e1e; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px dashed var(--neon-pink); }
         #admin-panel h3 { margin-top: 0; font-size: 16px; color: var(--neon-pink); text-shadow: 0 0 5px var(--neon-pink); }
         .admin-input { padding: 10px; font-size: 14px; margin: 5px 0; border-color: var(--neon-pink); }
 
-        /* ================= TABULEIROS RESPONSIVOS (CELULAR, TABLET, PC) ================= */
-        /* Jogo da Velha */
+        /* Tabuleiros base */
         .board-velha { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: min(2vw, 10px); width: 100%; max-width: 400px; aspect-ratio: 1; margin: 15px auto; background: rgba(0,0,0,0.5); padding: min(2vw, 10px); border-radius: 15px; border: 1px solid var(--neon-blue); box-shadow: 0 0 20px rgba(69, 243, 255, 0.2); }
-        .cell-velha { height: 100%; width: 100%; background: #1f2833; display: flex; align-items: center; justify-content: center; font-size: min(18vw, 4em); font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer; border-radius: 10px; transition: 0.2s; border: 1px solid rgba(255,255,255,0.05); }
-        .cell-velha:hover { background: #2b3846; transform: scale(1.05); }
-        .cell-velha.x { color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink); }
-        .cell-velha.o { color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); }
+        .cell-velha { height: 100%; width: 100%; background: #1f2833; display: flex; align-items: center; justify-content: center; font-size: min(18vw, 4em); font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
+        .cell-velha.x { color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink); } .cell-velha.o { color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); }
 
-        /* Damas */
         .board-dama { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; max-width: 400px; aspect-ratio: 1; margin: 15px auto; border: 3px solid var(--neon-blue); box-shadow: 0 0 30px rgba(69, 243, 255, 0.3); }
         .cell-dama { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-        .dama-clara { background-color: #c5c6c7; }
-        .dama-escura { background-color: #0b0c10; cursor: pointer; }
+        .dama-clara { background-color: #c5c6c7; } .dama-escura { background-color: #0b0c10; cursor: pointer; }
         .dama-escura.highlight { background-color: rgba(69, 243, 255, 0.4); box-shadow: inset 0 0 10px var(--neon-blue); }
-        .peca { width: 75%; height: 75%; border-radius: 50%; box-shadow: inset -3px -3px 5px rgba(0,0,0,0.5), 0 0 10px; transition: all 0.3s; position: absolute; z-index: 2; }
-        .peca.p1 { background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); }
-        .peca.p2 { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
-        .peca.selecionada { transform: scale(1.2); border: 2px solid white; }
-        .peca.rei::after { content: '👑'; font-size: min(4vw, 16px); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .peca { width: 75%; height: 75%; border-radius: 50%; box-shadow: inset -3px -3px 5px rgba(0,0,0,0.5), 0 0 10px; position: absolute; transition: 0.2s; z-index: 2; }
+        .peca.p1 { background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); } .peca.p2 { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+        .peca.selecionada { transform: scale(1.2); border: 2px solid white; } .peca.rei::after { content: '👑'; font-size: min(4vw, 16px); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 
-        /* Resta 1 */
-        .board-resta1 { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); gap: 1vw; width: 100%; max-width: 350px; aspect-ratio: 1; margin: 15px auto; background: rgba(0,0,0,0.3); padding: min(3vw, 15px); border-radius: 50%; border: 2px solid var(--neon-green); box-shadow: 0 0 20px rgba(102, 255, 102, 0.2); }
-        .cell-resta { width: 100%; height: 100%; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
-        .cell-resta.invalido { visibility: hidden; }
-        .cell-resta.vazio { background: #1f2833; box-shadow: inset 0 0 5px #000; }
-        .cell-resta.vazio.highlight { background: rgba(102, 255, 102, 0.4); box-shadow: inset 0 0 10px var(--neon-green); cursor: pointer; }
-        .peca-resta { width: 80%; height: 80%; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 10px var(--neon-green), inset -2px -2px 5px rgba(0,0,0,0.5); cursor: pointer; transition: 0.2s; }
-        .peca-resta.selecionada { transform: scale(1.3); background: #fff; box-shadow: 0 0 15px #fff; }
+        .board-resta1 { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(7, 1fr); gap: 1vw; width: 100%; max-width: 350px; aspect-ratio: 1; margin: 15px auto; background: rgba(0,0,0,0.3); padding: min(3vw, 15px); border-radius: 50%; border: 2px solid var(--neon-green); }
+        .cell-resta { width: 100%; height: 100%; border-radius: 50%; display: flex; justify-content: center; align-items: center; } .cell-resta.invalido { visibility: hidden; }
+        .cell-resta.vazio { background: #1f2833; box-shadow: inset 0 0 5px #000; } .cell-resta.vazio.highlight { background: rgba(102, 255, 102, 0.4); cursor: pointer; }
+        .peca-resta { width: 80%; height: 80%; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 10px var(--neon-green); cursor: pointer; transition: 0.2s; } .peca-resta.selecionada { transform: scale(1.3); background: #fff; }
 
-        /* Tetris */
-        #tetris-canvas { background: #0b0c10; border: 2px solid var(--neon-blue); box-shadow: 0 0 20px rgba(69, 243, 255, 0.3); margin: 10px auto; display: block; border-radius: 5px; width: 100%; max-width: 260px; height: auto; aspect-ratio: 12/20; }
-        .tetris-controls { display: flex; justify-content: center; gap: min(2vw, 10px); margin-top: 10px; }
-        .tetris-controls button { width: 60px; height: 60px; font-size: 24px; padding: 0; border-radius: 50%; }
-
-        /* Forca */
-        #palavra-forca { font-size: min(8vw, 2.5em); letter-spacing: min(2vw, 8px); font-family: 'Orbitron', sans-serif; color: var(--neon-blue); margin: 15px 0; text-shadow: 0 0 15px var(--neon-blue); font-weight: bold; word-wrap: break-word; }
+        /* Canvas Games */
+        canvas { background: #0b0c10; display: block; margin: 10px auto; border-radius: 5px; box-shadow: 0 0 20px rgba(255,255,255,0.2); max-width: 100%; height: auto; }
+        .controls { display: flex; justify-content: center; gap: min(2vw, 10px); margin-top: 10px; }
+        .controls button { width: 60px; height: 60px; font-size: 24px; padding: 0; border-radius: 50%; }
+        
+        #palavra-forca { font-size: min(8vw, 2.5em); letter-spacing: min(2vw, 8px); font-family: 'Orbitron'; color: var(--neon-blue); margin: 15px 0; word-wrap: break-word; }
         .teclado { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 15px; }
-        .tecla { width: min(10vw, 40px); height: min(10vw, 40px); font-size: min(4vw, 16px); font-weight: bold; background: #1f2833; color: white; border: 1px solid var(--neon-pink); border-radius: 5px; cursor: pointer; transition: 0.2s; padding: 0; }
-        .tecla:hover { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
-        .tecla:disabled { background: #333; color: #666; border-color: #444; cursor: not-allowed; box-shadow: none; }
-        .forca-img { font-size: min(15vw, 5em); margin: 5px 0; text-shadow: 0 0 10px #ff4d4d; }
-        #dica-forca { font-size: min(5vw, 1.3em); font-weight: bold; color: var(--neon-green); margin: 5px 0; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+        .tecla { width: min(10vw, 40px); height: min(10vw, 40px); font-size: min(4vw, 16px); background: #1f2833; color: white; border: 1px solid var(--neon-pink); border-radius: 5px; cursor: pointer; }
+        .tecla:disabled { background: #333; color: #666; border-color: #444; }
     </style>
 </head>
 <body>
 
-    <!-- 1. LOGIN -->
+    <div id="invite-popup">
+        <p id="invite-txt" style="margin:0 0 10px 0; font-weight:bold;"></p>
+        <button id="btn-acc-inv" style="background:#fff; color:#000; border:none; padding:8px 15px; border-radius:5px; font-weight:bold; cursor:pointer;">Aceitar</button>
+        <button id="btn-rej-inv" style="background:#000; color:#fff; border:1px solid #fff; padding:8px 15px; border-radius:5px; cursor:pointer;">Recusar</button>
+    </div>
+
+    <!-- LOGIN -->
     <div id="auth-container" class="container">
         <h2>Trick House Games</h2>
         <h3 style="font-size: 14px; color: var(--text-main); font-family: 'Rajdhani';">O Hub de Jogos Oficial</h3><br>
@@ -102,21 +100,35 @@
         <p id="msg"></p>
     </div>
 
-    <!-- 2. LOBBY PRINCIPAL -->
+    <!-- LOBBY PRINCIPAL -->
     <div id="lobby-container" class="container" style="display: none;">
         <h2>Salve, <span id="user-display" style="color: var(--neon-green);"></span>!</h2>
-        <p style="font-size: 18px; margin-bottom: 5px;">Selecione a arena:</p>
         
-        <button id="btn-play-velha" class="game-btn">❌ Jogo da Velha ⭕</button>
-        <button id="btn-play-dama" class="game-btn" style="border-color: var(--neon-pink); color: var(--neon-pink);">👑 Damas Clássico</button>
-        <button id="btn-play-forca" class="game-btn" style="border-color: var(--neon-blue); color: var(--neon-blue);">☠️ Forca Co-op</button>
-        
-        <div style="display: flex; gap: 10px;">
-            <button id="btn-play-resta1" class="game-btn" style="font-size: 14px; padding: 10px; border-color: var(--neon-green); color: var(--neon-green);">🕹️ Resta 1</button>
-            <button id="btn-play-tetris" class="game-btn" style="font-size: 14px; padding: 10px; border-color: #f1c40f; color: #f1c40f;">🧱 Tetris</button>
+        <div class="panel-box" style="margin-top: 0;">
+            <h3 style="font-size: 14px; margin-top:0;">🟢 Jogadores Online (Clique p/ Convidar)</h3>
+            <div id="online-list" class="online-list">Ninguém online...</div>
         </div>
 
-        <!-- PAINEL ADM (au.costa) -->
+        <p style="font-size: 16px; margin: 10px 0 5px 0;">Selecione a arena:</p>
+        <div class="game-grid">
+            <button class="game-btn" onclick="selecionarModo('velha')">❌ Velha ⭕</button>
+            <button class="game-btn" style="border-color: var(--neon-pink); color: var(--neon-pink);" onclick="selecionarModo('dama')">👑 Damas Clássico</button>
+            <button class="game-btn" style="border-color: #f1c40f; color: #f1c40f;" onclick="selecionarModo('ludo')">🎲 Ludo Fiel (4P)</button>
+            <button class="game-btn" style="border-color: var(--neon-blue); color: var(--neon-blue);" onclick="selecionarModo('forca')">☠️ Forca Co-op</button>
+            <button class="game-btn" style="border-color: var(--neon-green); color: var(--neon-green);" onclick="selecionarModo('resta1')">🕹️ Resta 1</button>
+            <button class="game-btn" style="border-color: #f1c40f; color: #f1c40f;" onclick="selecionarModo('tetris')">🧱 Tetris</button>
+            <button class="game-btn" style="border-color: var(--neon-green); color: var(--neon-green);" onclick="selecionarModo('snake')">🐍 Cobrinha</button>
+            <button class="game-btn" style="border-color: var(--neon-pink); color: var(--neon-pink);" onclick="selecionarModo('race')">🏎️ Corrida</button>
+        </div>
+
+        <div id="modal-modo" class="panel-box" style="display: none; border-color: var(--neon-blue);">
+            <h3 id="modo-title">Modo de Jogo</h3>
+            <button onclick="iniciarJogoSelecionado('multi')" class="btn-secundary">🌐 Jogar Online</button>
+            <button onclick="iniciarJogoSelecionado('solo')" style="border-color: var(--neon-green); color: var(--neon-green);">🤖 Jogar Solo (Treino)</button>
+            <button onclick="document.getElementById('modal-modo').style.display='none'" class="btn-danger">Cancelar</button>
+        </div>
+
+        <!-- PAINEL ADM -->
         <div id="admin-panel">
             <h3>🔧 BANCO DE DADOS (FORCA)</h3>
             <input type="text" id="admin-categoria" class="admin-input" placeholder="Categoria (Ex: FILMES)">
@@ -135,58 +147,80 @@
         <br><button id="btn-logout" class="btn-danger">Desconectar</button>
     </div>
 
-    <!-- 3. ARENA: JOGO DA VELHA -->
-    <div id="velha-container" class="container" style="display: none;">
-        <h2>Jogo da Velha</h2>
-        <p id="status-velha" class="status-txt">Buscando oponente...</p>
-        <div class="board-velha" id="board-velha"></div>
-        <button class="btn-sair-jogo btn-danger">Fugir e Sair da Tela Cheia</button>
+    <!-- ARENAS -->
+    <div id="arena-velha" class="container" style="display: none;">
+        <h2>Jogo da Velha</h2><p id="st-velha" class="status-txt"></p>
+        <div class="board-velha" id="b-velha"></div>
+        <button id="btn-res-velha" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Fugir e Sair</button>
     </div>
 
-    <!-- 4. ARENA: DAMAS -->
-    <div id="dama-container" class="container" style="display: none;">
-        <h2>Damas Clássico</h2>
-        <p id="status-dama" class="status-txt">Buscando oponente...</p>
-        <p style="font-size: 14px; margin:0;">Você é: <span id="minha-cor-dama" style="font-weight:bold;"></span></p>
-        <div class="board-dama" id="board-dama"></div>
-        <button class="btn-sair-jogo btn-danger">Fugir e Sair da Tela Cheia</button>
+    <div id="arena-dama" class="container" style="display: none;">
+        <h2>Damas Clássico</h2><p id="st-dama" class="status-txt"></p>
+        <p style="font-size: 14px; margin:0;">Você é: <span id="cor-dama" style="font-weight:bold;"></span></p>
+        <div class="board-dama" id="b-dama"></div>
+        <button id="btn-res-dama" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Fugir e Sair</button>
     </div>
 
-    <!-- 5. ARENA: FORCA CO-OP -->
-    <div id="forca-container" class="container" style="display: none;">
-        <h2>Forca Co-op</h2>
-        <p id="status-forca" class="status-txt" style="margin:5px 0;">Buscando parceiro...</p>
-        <p id="dica-forca"></p> <!-- Dica Dinâmica -->
+    <div id="arena-forca" class="container" style="display: none;">
+        <h2>Forca Co-op</h2><p id="st-forca" class="status-txt" style="margin:5px 0;"></p>
+        <p id="dica-forca" style="font-size: min(5vw, 1.3em); font-weight: bold; color: var(--neon-green); font-family: 'Orbitron';"></p>
         <div class="forca-img" id="forca-img">😎</div>
         <p style="font-size: 16px; color: #ff4d4d; margin:5px 0;">Erros: <span id="erros-forca">0</span>/6</p>
-        <div id="palavra-forca">_ _ _ _</div>
-        <div class="teclado" id="teclado-forca"></div>
-        <button class="btn-sair-jogo btn-danger" style="margin-top: 15px;">Fugir e Sair da Tela Cheia</button>
+        <div id="palavra-forca">_ _ _ _</div><div class="teclado" id="teclado-forca"></div>
+        <button id="btn-res-forca" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Fugir e Sair</button>
     </div>
 
-    <!-- 6. ARENA: RESTA 1 SOLO -->
-    <div id="resta1-container" class="container" style="display: none;">
-        <h2 style="color: var(--neon-green);">Resta 1</h2>
-        <p id="status-resta1" class="status-txt" style="color: var(--neon-green);">Destrua os pinos!</p>
-        <div class="board-resta1" id="board-resta1"></div>
-        <button class="btn-sair-jogo btn-danger">Sair da Tela Cheia</button>
+    <div id="arena-ludo" class="container" style="display: none;">
+        <h2 style="color: #f1c40f;">Ludo Fiel</h2><p id="st-ludo" class="status-txt">Vez do Vermelho</p>
+        <button id="btn-dice" style="font-size:30px; width:80px; height:80px; margin:auto; border-radius:15px; border-color:#f1c40f; color:#f1c40f; background:#000;">🎲</button>
+        <canvas id="cv-ludo" width="400" height="400" style="border:2px solid #f1c40f;"></canvas>
+        <button id="btn-res-ludo" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Sair</button>
     </div>
 
-    <!-- 7. ARENA: TETRIS SOLO -->
-    <div id="tetris-container" class="container" style="display: none;">
+    <div id="arena-resta1" class="container" style="display: none;">
+        <h2 style="color: var(--neon-green);">Resta 1</h2><p id="st-resta1" class="status-txt" style="color: var(--neon-green);"></p>
+        <div class="board-resta1" id="b-resta1"></div>
+        <button id="btn-res-resta1" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Sair</button>
+    </div>
+
+    <div id="arena-tetris" class="container" style="display: none;">
         <h2 style="color: #f1c40f;">TETRIS TRAP</h2>
-        <p style="font-size: 18px; margin:5px 0;">Pontos: <span id="score-tetris" style="color: var(--neon-pink); font-weight: bold; font-size: 1.5em;">0</span></p>
-        <canvas id="tetris-canvas" width="240" height="400"></canvas>
-        <div class="tetris-controls">
-            <button id="btn-t-left">⬅️</button>
-            <button id="btn-t-rotate">🔄</button>
-            <button id="btn-t-right">➡️</button>
-            <button id="btn-t-down">⬇️</button>
+        <p style="font-size: 18px; margin:5px 0;">Pontos: <span id="pts-tetris" style="color: var(--neon-pink); font-weight: bold; font-size: 1.5em;">0</span></p>
+        <canvas id="cv-tetris" width="240" height="400" style="border:2px solid var(--neon-blue); aspect-ratio: 12/20;"></canvas>
+        <div class="controls">
+            <button onclick="tCmd('L')">⬅️</button><button onclick="tCmd('R')">🔄</button>
+            <button onclick="tCmd('RGT')">➡️</button><button onclick="tCmd('D')">⬇️</button>
         </div>
-        <button class="btn-sair-jogo btn-danger" style="margin-top: 15px;">Sair da Tela Cheia</button>
+        <button id="btn-res-tetris" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Sair</button>
     </div>
 
-    <!-- Script Principal -->
+    <div id="arena-snake" class="container" style="display: none;">
+        <h2 style="color: var(--neon-green);">Cobrinha Neon</h2><p class="status-txt">Score: <span id="pts-snake">0</span></p>
+        <canvas id="cv-snake" width="300" height="300" style="border: 2px solid var(--neon-green);"></canvas>
+        <div class="controls">
+            <button onclick="setSkD(-1,0)">⬅️</button><button onclick="setSkD(0,-1)">⬆️</button>
+            <button onclick="setSkD(0,1)">⬇️</button><button onclick="setSkD(1,0)">➡️</button>
+        </div>
+        <button id="btn-res-snake" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Sair</button>
+    </div>
+
+    <div id="arena-race" class="container" style="display: none;">
+        <h2 style="color: var(--neon-pink);">Neon Race F1</h2><p class="status-txt">Distância: <span id="pts-race">0</span></p>
+        <canvas id="cv-race" width="240" height="400" style="border: 2px solid var(--neon-pink);"></canvas>
+        <div class="controls">
+            <button onclick="moveRace(-60)">⬅️</button><button onclick="moveRace(60)">➡️</button>
+        </div>
+        <button id="btn-res-race" class="btn-nova-partida btn-secundary" style="display:none;">🎮 Nova Partida</button>
+        <button class="btn-sair-jogo btn-danger">Sair</button>
+    </div>
+
     <script type="module" src="app.js"></script>
 </body>
 </html>
